@@ -161,11 +161,29 @@
   <div id="propertyModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="relative">
-        <img id="modalImage" src="" alt="" class="w-full h-64 sm:h-72 object-cover rounded-t-3xl bg-slate-200" />
-        <button id="closeModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-800 font-bold hover:bg-white shadow">
-          &times;
-        </button>
-        <span id="modalStatus" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-semibold"></span>
+              <div class="relative bg-slate-900 rounded-t-3xl overflow-hidden">
+              <img id="modalImage" src="" alt="" class="w-full h-64 sm:h-80 object-cover bg-slate-200 transition-opacity duration-200" />
+              
+              <!-- Slideshow Prev / Next Buttons -->
+              <button id="prevSlideBtn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-slate-800 font-bold hover:bg-white shadow flex items-center justify-center">
+                &#10094;
+              </button>
+              <button id="nextSlideBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-slate-800 font-bold hover:bg-white shadow flex items-center justify-center">
+                &#10095;
+              </button>
+      
+              <!-- Close Button -->
+              <button id="closeModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-800 font-bold hover:bg-white shadow">
+                &times;
+              </button>
+      
+              <!-- Status Badge & Slide Counter -->
+              <span id="modalStatus" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-semibold"></span>
+              <span id="slideCounter" class="hidden absolute bottom-4 right-4 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-medium"></span>
+            </div>
+            <!-- Thumbnail Strip -->
+            <div id="modalThumbnails" class="hidden flex gap-2 p-3 bg-slate-100 overflow-x-auto border-b border-slate-200"></div>
+
       </div>
       <div class="p-6">
         <p id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-emerald-600"></p>
